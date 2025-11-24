@@ -1,0 +1,19 @@
+Given string num representing a non-negative integer num, and an integer k, return the smallest possible integer after removing k digits from num.
+
+class Solution(object):
+    def removeKdigits(self, num, k):    
+     st=[]
+     for ch in num:
+        while st and st[-1]>ch and k>0:
+            st.pop()
+            k-=1
+        st.append(ch)
+     while k>0:
+        st.pop()
+        k-=1
+     res ="".join(st).lstrip('0')
+     if res:
+        return res
+     else:
+        return "0"
+        
